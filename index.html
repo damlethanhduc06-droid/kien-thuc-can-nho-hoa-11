@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiến thức cần nhớ - Hóa học 11</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#17233c;
+}
+header{
+ background:linear-gradient(135deg,#123c82,#287be8);
+ color:white;padding:28px 20px;
+ border-radius:0 0 28px 28px;
+}
+header h1{font-size:27px;margin:0 0 10px}
+header p{opacity:.9}
+.container{max-width:850px;margin:auto;padding:20px}
+.search{
+ width:100%;padding:15px;border:0;
+ border-radius:13px;font-size:16px;
+ box-shadow:0 3px 15px #0001;
+}
+h2{margin-top:28px;font-size:21px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap}
+.tab{
+ border:0;padding:11px 16px;border-radius:20px;
+ background:white;color:#2459a5;font-weight:bold;
+}
+.tab.active{background:#2169cf;color:white}
+.card{
+ background:white;padding:18px;margin:13px 0;
+ border-radius:17px;
+ box-shadow:0 4px 15px #00000008;
+}
+.card h3{margin:0 0 9px;color:#205cb0}
+.card p{color:#65738a;line-height:1.6}
+button{cursor:pointer}
+.action{
+ border:0;background:#2169cf;color:white;
+ padding:12px 17px;border-radius:10px;
+ font-weight:bold;
+}
+.content{
+ display:none;background:white;padding:20px;
+ border-radius:16px;margin-top:15px;line-height:1.8;
+}
+.content.show{display:block}
+.question{
+ background:#f2f6ff;padding:15px;
+ border-radius:12px;margin:15px 0;
+}
+.option{
+ display:block;background:white;border:1px solid #dce3ef;
+ padding:12px;margin:8px 0;border-radius:9px;
+ text-align:left;width:100%;
+}
+.option:hover{background:#eaf2ff}
+footer{text-align:center;color:#8290a5;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧪 KIẾN THỨC CẦN NHỚ</h1>
+<p>Hệ thống học tập và ôn luyện Hóa học 11</p>
+<p>📚 Hiểu bản chất – Nắm kiến thức – Chinh phục điểm cao</p>
+</header>
+
+<div class="container">
+
+<input class="search" id="search"
+placeholder="🔍 Tìm kiếm bài học..." oninput="searchLessons()">
+
+<h2>📖 Danh mục học tập</h2>
+<div class="tabs">
+<button class="tab active" onclick="showTab('lessons',this)">Bài học</button>
+<button class="tab" onclick="showTab('quiz',this)">Luyện tập</button>
+<button class="tab" onclick="showTab('ai',this)">Gia sư AI</button>
+</div>
+
+<section id="lessons">
+<h2>📘 Chương trình Hóa học 11</h2>
+
+<div class="card">
+<h3>Bài 10 – Kiến thức cần nhớ</h3>
+<p>Khu vực tổng hợp lý thuyết, công thức và ví dụ minh họa.</p>
+<button class="action" onclick="openLesson(10)">Học ngay →</button>
+</div>
+
+<div class="card">
+<h3>Bài 11 – Kiến thức cần nhớ</h3>
+<p>Hệ thống hóa kiến thức trọng tâm và bài tập vận dụng.</p>
+<button class="action" onclick="openLesson(11)">Học ngay →</button>
+</div>
+
+<div class="card">
+<h3>Bài 12 – Kiến thức cần nhớ</h3>
+<p>Tổng hợp lý thuyết và các dạng bài tập quan trọng.</p>
+<button class="action" onclick="openLesson(12)">Học ngay →</button>
+</div>
+
+<div id="lessonContent" class="content"></div>
+</section>
+
+<section id="quiz" style="display:none">
+<h2>🎯 Kiểm tra kiến thức</h2>
+<div class="card">
+<p><b>Câu 1:</b> Công thức hóa học của sulfuric acid là gì?</p>
+<div id="options"></div>
+<p id="result"></p>
+<button class="action" onclick="nextQuestion()">Câu tiếp theo →</button>
+</div>
+</section>
+
+<section id="ai" style="display:none">
+<h2>🤖 Gia sư AI Hóa học</h2>
+<div class="card">
+<p>Hỏi đáp kiến thức, giải thích phương trình và hướng dẫn giải bài tập.</p>
+<p>🔒 Gia sư AI đang chờ kết nối API an toàn.</p>
+<p>Chúng ta sẽ tích hợp AI ở bước tiếp theo.</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+KIẾN THỨC CẦN NHỚ • HÓA HỌC 11<br>
+Học tập mỗi ngày – Tiến bộ từng bước.
+</footer>
+
+<script>
+function showTab(id,btn){
+ ['lessons','quiz','ai'].forEach(x=>{
+ document.getElementById(x).style.display=
+ x===id?'block':'none';
+ });
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+function openLesson(n){
+ const box=document.getElementById('lessonContent');
+ box.classList.add('show');
+ box.innerHTML=`
+ <h2>Bài ${n} – Kiến thức cần nhớ</h2>
+ <p>📌 Nội dung bài học sẽ được bổ sung đầy đủ theo sách giáo khoa Hóa học 11 Kết nối tri thức.</p>
+ <p>📖 Lý thuyết trọng tâm</p>
+ <p>🧮 Công thức cần nhớ</p>
+ <p>✍️ Ví dụ và bài tập vận dụng</p>
+ <p>Phần nội dung chi tiết sẽ được cập nhật theo từng bài.</p>
+ `;
+ box.scrollIntoView({behavior:'smooth'});
+}
+
+function searchLessons(){
+ let value=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#lessons .card').forEach(card=>{
+ card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
+ });
+}
+
+const questions=[
+ {q:"Công thức hóa học của sulfuric acid là gì?",
+ a:["HCl","H₂SO₄","HNO₃","NaOH"],correct:1},
+ {q:"Ký hiệu hóa học của nitrogen là gì?",
+ a:["N","Ni","Na","Ne"],correct:0},
+ {q:"Công thức hóa học của ammonia là gì?",
+ a:["NH₃","NO₂","N₂O","HNO₃"],correct:0}
+];
+let current=0,score=0,answered=false;
+
+function loadQuestion(){
+ let q=questions[current];
+ document.querySelector('#quiz .card p').innerHTML=
+ "<b>Câu "+(current+1)+":</b> "+q.q;
+ document.getElementById('options').innerHTML=
+ q.a.map((x,i)=>`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('');
+ document.getElementById('result').innerText='';
+ answered=false;
+}
+
+function answer(i){
+ if(answered)return;
+ answered=true;
+ let q=questions[current];
+ if(i===q.correct){
+ score++;
+ document.getElementById('result').innerText="✅ Chính xác!";
+ }else{
+ document.getElementById('result').innerText="❌ Chưa đúng. Đáp án: "+q.a[q.correct];
+ }
+}
+
+function nextQuestion(){
+ if(!answered){
+ document.getElementById('result').innerText="Hãy chọn đáp án trước nhé!";
+ return;
+ }
+ current++;
+ if(current>=questions.length){
+ document.querySelector('#quiz .card').innerHTML=
+ `<h2>🎉 Hoàn thành!</h2><p>Bạn trả lời đúng ${score}/${questions.length} câu.</p><button class="action" onclick="location.reload()">Làm lại</button>`;
+ return;
+ }
+ loadQuestion();
+}
+loadQuestion();
+</script>
+</body>
+</html>
